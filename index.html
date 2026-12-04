@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Status page for site-uptime-alerts - a free Cloudflare Worker uptime monitor with Telegram alerts.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Is my website up? - site-uptime-alerts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <h1>Is my website up?</h1>
+      <p class="lede">Check results for the sites watched by site-uptime-alerts &mdash; a free Cloudflare Worker that checks every 10 minutes and sends a Telegram message when a site goes down and when it comes back.</p>
+      <div class="mode-row">
+        <span id="mode-banner" class="banner banner-demo">Demo &mdash; sample data. Set up the Worker (see README) to show your own sites live.</span>
+        <span id="mode-live" class="badge-live hidden">Live</span>
+        <span id="load-error" class="banner banner-error hidden">Could not load live status &mdash; showing sample data instead</span>
+      </div>
+      <p class="updated" id="last-updated">Loading&hellip;</p>
+    </header>
+
+    <section id="cards" class="cards" aria-live="polite"></section>
+
+    <section class="legend" aria-label="History dots legend">
+      <p class="legend-row">
+        <span class="dot dot-up"></span> up
+        <span class="dot dot-down"></span> down
+        <span class="dot dot-none"></span> no data
+      </p>
+      <p class="legend-note">Each dot is one check &mdash; green up, red down, grey no data. The last 144 checks are shown: one check every 10 minutes, 24 hours of history.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p><a href="https://github.com/ViraBuilds/site-uptime-alerts">github.com/ViraBuilds/site-uptime-alerts</a> &mdash; free uptime monitoring, no monthly fee.</p>
+    </footer>
+
+    <noscript>
+      <p class="noscript-note">This page needs JavaScript to render the status cards. The check data itself comes from status.json (sample) or from the Worker's /status endpoint.</p>
+    </noscript>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

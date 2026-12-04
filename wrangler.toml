@@ -1,0 +1,25 @@
+# site-uptime-alerts - Cloudflare Worker configuration
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "site-uptime-alerts"
+main = "worker.js"
+compatibility_date = "2026-11-15"
+
+# KV namespace that stores the check state (one key: "state").
+# One-time setup: create the namespace, then paste the printed id below.
+#   npx wrangler kv namespace create STATUS_KV
+[[kv_namespaces]]
+binding = "STATUS_KV"
+# ^- REPLACE THE PLACEHOLDER BELOW with the namespace id Wrangler prints -^
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Cron triggers (UTC):
+#   */10 * * * *  -> one check round every 10 minutes
+#   0 8 * * *     -> daily summary message at 08:00 UTC
+[triggers]
+crons = ["*/10 * * * *", "0 8 * * *"]
+
+# Secrets are NOT stored in this file. Set them with:
+#   npx wrangler secret put BOT_TOKEN
+#   npx wrangler secret put CHAT_ID
+#   npx wrangler secret put CHECK_SECRET
