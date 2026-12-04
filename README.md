@@ -14,12 +14,11 @@ The paid plans of UptimeRobot and Pingdom. UptimeRobot has a free tier, but it l
 
 ## Screenshots
 
-The status page will be screenshotted for this README once the demo is rendered. The files that will be added then:
+Real renders of the live demo status page (sample data):
 
-- `screenshots/site-uptime-alerts-desktop.png` — the status page on a desktop screen
-- `screenshots/site-uptime-alerts-mobile.png` — the status page at phone width
+![Status page on a desktop screen](screenshots/site-uptime-alerts-desktop.png)
 
-These files are not in the repo yet. The page itself is ready now — open `index.html` and you will see it running with sample data.
+![Status page at phone width](screenshots/site-uptime-alerts-mobile.png)
 
 ## Files
 
