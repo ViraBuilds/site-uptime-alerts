@@ -54,14 +54,14 @@ The monitored sites live in ONE list at the top of `worker.js`. That is the only
 ```js
 const SITES = [
   { name: "My Salon", url: "https://mysalon.example.com/" },
-  { name: "Booking page", url: "https://mysalon.example.com/book", expectedStatus: 200, mustContain: "Book now" },
+  { name: "Booking page", url: "https://mysalon.example.com/book", expectedStatus: 200, mustContain: "Book now", mustNotContain: ["Error", "Under Maintenance"] },
 ];
 ```
 
 - `name` — shown in Telegram alerts and on the status page.
 - `url` — the page to check.
 - `expectedStatus` — optional; the HTTP status to expect (default `200`). A redirect that ends on the expected status counts as up.
-- `mustContain` — optional; a short string that must appear in the page body (for example your business name). If the page loads but the string is missing, the check counts as DOWN — this catches "a page loads, but it is not really my page" failures such as hosting error pages.
+- `mustContain` — optional; a short string that must appear in the page body (for example your business name). If the page loads but the string is missing, the check counts as DOWN — this catches "a page loads, but it is not really my page" failures such as hosting error pages. `mustNotContain` — optional; a string or array of error-page phrases (case-insensitive) that must NOT appear in the body, so a homepage returning HTTP 200 with an error page still counts as DOWN.N.
 
 ## Turn on real monitoring — set up the Worker in 15 minutes
 
@@ -126,7 +126,7 @@ You need a free Cloudflare account and a Telegram account. Nothing else.
 - **10-second timeout.** Each check is aborted after 10 seconds; a slow site that answers after 10 seconds counts as DOWN.
 - **`/status` is public.** Anyone can read your check results. Do not monitor private or internal URLs with it.
 - **The demo sites are real.** Vira Portfolio, Example and Wikipedia are real public sites used as the example list; replace them with your own sites.
-- **It can only tell you, not fix.** The Worker cannot fix a site, restart a server, or tell you WHY a site is down — only that it did not answer.
+- **It can only tell you, not fix.** The Worker cannot fix a site, restart a server, or tell you WHY a site is down — only that it did not answer. **No SSL expiry warning.** A Cloudflare Worker's `fetch` does not expose the TLS certificate or its expiry date, and a public CT-log lookup such as crt.sh is only an approximation: it can return a certificate that is not the one currently served, miss unlogged certificates, and is rate-limited, so this tool does not warn on SSL expiry rather than faking it; check expiry where the certificate is issued or renewed.enewed.e
 
 ## License
 
