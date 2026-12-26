@@ -39,7 +39,7 @@
 //   mustContain    optional short string that must appear in the page body
 //                  (e.g. your business name). If the page loads but the
 //                  string is missing, the check counts as DOWN - this catches
-//                  "the wrong page loads" failures like hosting error pages.
+//                  "the wrong page loads" failures like hosting error pages. mustNotContain: optional string or array of error-page phrases (case-insensitive); if found in the body, the check counts as DOWN even on HTTP 200.00.
 //
 // The three sites below are real, public, stable demo sites.
 // REPLACE THEM WITH YOUR OWN SITES.
@@ -170,9 +170,9 @@ async function checkSite(site) {
       };
     }
 
-    if (site.mustContain) {
-      const body = await response.text();
-      if (!body.includes(site.mustContain)) {
+    if (site.mustContain || site.mustNotContain) {
+      const forbidden = (Array.isArray(site.mustNotContain) ? site.mustNotContain : [site.mustNotContain]).filter(Boolean); const body = await response.text(); const lowerBody = body.toLowerCase(); const matched = forbidden.find((phrase) => lowerBody.includes(String(phrase).toLowerCase())); if (matched !== undefined) { return { ok: false, statusCode: response.status, responseMs, error: 'page loaded but error text found: "' + matched + '"', }; }
+      if (site.mustContain && !body.includes(site.mustContain)) {
         return {
           ok: false,
           statusCode: response.status,
@@ -180,11 +180,11 @@ async function checkSite(site) {
           error: 'page loaded but "' + site.mustContain + '" was not found in the body',
         };
       }
-      return { ok: true, statusCode: response.status, responseMs: responseMs };
+      return { ok: true, statusCode: response.status, responseMs: responseMs };  
     }
 
     await cancelBody(response);
-    return { ok: true, statusCode: response.status, responseMs: responseMs };
+    return { ok: true, statusCode: response.status, responseMs: responseMs };  
   } catch (err) {
     // The fetch threw: a timeout (AbortSignal.timeout -> TimeoutError) or a
     // network error. No HTTP status code and no meaningful response time.
